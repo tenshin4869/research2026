@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "C-001",
+    "claim": "理想環境（始点・初期方向が既知）で、既存手法の推定席数は指示なし（環境1）9 席、指示あり（環境2）5 席（正解 8 席）",
+    "code_ref": "scripts/06za_seat_count.py",
+    "run_id": "R-001",
+    "result_ref": "research/evidence/R-001/table_counts.csv",
+    "reproduced": true
+  },
+  {
+    "id": "C-002",
+    "claim": "理想環境で、経路ごとの席数 k は 10 経路中 6 経路で正しく、共有の判定は 2 回とも誤り（席 7 と 8）、取りこぼし 1",
+    "code_ref": "scripts/11_seat_count_results.py",
+    "run_id": "R-001",
+    "result_ref": "research/evidence/R-001/table_metrics.csv",
+    "reproduced": true
+  }
+]

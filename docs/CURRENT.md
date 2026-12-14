@@ -3,19 +3,25 @@
 更新：2026-12-14
 
 ## 目的
-修士研究を ai-harness の流れ（`research-workflow`）で進める。今は研究を始める前の環境準備の段階。
+参加型センシングの PDR 歩行軌跡だけから、利用場所の配置と収容数（席数）を推定する（`research/question.md`、草稿・ユーザー確認待ち）。
+今の段階：理想環境の手法の改良と、初期位置・初期方向が未知の環境への拡張の準備。
 
 ## 有効な決定
-- D-001 ai-harness をプロジェクト内に取り込む
+- D-001、D-002
 
-## 進行中
-- 環境準備：ハーネスの取り込みは完了（`node .harness/selftest.mjs` が 9 件すべて成功）。
+## 現状
+- 作業は手元の PC（Claude Code ＋ Codex CLI）で行う。クラウドのセッションでの経緯は `journal/2026-12-14-cloud-session-summary.md`（ユーザーが求めたときに読む）。
+- 既存コード（pdr_track_veiw 2378b6f）を取り込み済み。初期検証を再現済み（R-001：指示なし 9 席、指示あり 5 席。C-001、C-002）。
+- 既存実装の読解と改良案：`research/notes/2026-12-14-code-reading.md`。
+- 文献候補：`research/lit/candidates.md`（検索結果の抜粋のみ、本文未読、書誌の一部は未確認）。
+- 実験データは git に入っていない。手元の `data/20260917_実験データ/` に置く。
 
 ## 次の一手
-- 研究テーマを決め、`research/question.md` に研究課題と仮説を書く（research-workflow ①）。
-- 研究で使う言語・ライブラリを決め、`AGENTS.md` のコマンド欄と `.harness/config.json` の `verify` に追加する。
-- 文献調査に向けて、クラウド環境のネットワークで api.openalex.org、api.crossref.org、export.arxiv.org を許可するか決める。
+1. 手元の PC の準備を確認する：`uv sync`、`bash reproduce.sh R-local-001` で 9 席・5 席が出ること。`codex login` 済みであること。
+2. 改良 1（1 席の散らばり σ を、最後の補正点からの歩行距離に応じて軌跡ごとに変える）と改良 3（着席直前の進行方向で席 5・6、7・8 を分ける）の比較方法を `research/preregistration.md` に書く。
+3. dev-workflow で改良 1・3 を実装する（Codex が実装、Claude がレビュー）。R-001 と比較する。
+4. 文献：TrackPuzzle などの本文確認と `verify-citations` による書誌確認。
 
 ## 未解決の問い
-- 研究テーマ。
-- Codex を使う工程を手元の機械で行うか（クラウドには Codex CLI がなく、OpenAI の API にも届かない）。
+- 実験データ（GPS を含む）の保存方法：リポジトリを非公開にして入れる、GPS を除いて入れる、git の外に置く。
+- 地磁気の方位は実験室でどれだけ信用できるか（初期方向の安価な代替になるか）。

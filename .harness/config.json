@@ -1,5 +1,10 @@
 {
-  "verify": ["node .harness/selftest.mjs"],
+  "verify": [
+    "node .harness/selftest.mjs",
+    "uv run pytest -q"
+  ],
   "verifyTimeoutSec": 300,
-  "protectedPaths": []
+  "protectedPaths": [
+    "data/"
+  ]
 }
