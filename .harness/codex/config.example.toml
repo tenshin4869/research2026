@@ -1,0 +1,11 @@
+# ~/.codex/config.toml の推奨値（ai-harness）
+# install.ps1 はこのファイルを自動では適用しません。既存の config.toml に必要な行だけ手で反映してください。
+
+# 既定：難度 B の実装と計画レビューは Astra / medium（D-005）
+# GPT-6.3 Astra は Codex CLI 0.177 以上が必要（古い CLI では「ChatGPT アカウントでは未対応」と断られる）。
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+
+# codex-implement / codex-review スクリプトは難度クラスに応じて -m と effort を付けて呼び出します
+# （A は Sol / low、C は Astra / high）。対応表は codex-lib.mjs の MODELS にあります。
+# モデル ID は `~/.codex/models_cache.json` か Codex の /model で確認してください。
