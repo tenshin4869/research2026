@@ -7,3 +7,6 @@ __pycache__/
 
 # 実験データ（GPS を含むため git に入れない）
 data/
+outputs/
+.pytest_cache/
+.ruff_cache/
