@@ -3,19 +3,24 @@
 更新：2026-12-14
 
 ## 目的
-修士研究を ai-harness の流れ（`research-workflow`）で進める。今は研究を始める前の環境準備の段階。
+参加型センシングの PDR 歩行軌跡だけから、利用場所の配置と収容数（席数）を推定する（`research/question.md`）。
+今の段階：初期位置・初期方向が未知の環境への拡張。
 
 ## 有効な決定
 - D-001 ai-harness をプロジェクト内に取り込む
 
 ## 進行中
-- 環境準備：ハーネスの取り込みは完了（`node .harness/selftest.mjs` が 9 件すべて成功）。
+- research-workflow ①：研究課題の草稿（`research/question.md`）。ユーザーの確認待ち。
+- 既存実装（pdr_track_veiw、2378b6f）の読解と改良案：`research/notes/2026-12-14-code-reading.md`。
 
 ## 次の一手
-- 研究テーマを決め、`research/question.md` に研究課題と仮説を書く（research-workflow ①）。
-- 研究で使う言語・ライブラリを決め、`AGENTS.md` のコマンド欄と `.harness/config.json` の `verify` に追加する。
-- 文献調査に向けて、クラウド環境のネットワークで api.openalex.org、api.crossref.org、export.arxiv.org を許可するか決める。
+- ユーザーと決める：研究課題の草稿の確認、既存コードをこのリポジトリに取り込むか、実験データの置き場所。
+- 既存データで理想環境の結果（席数 9 席・5 席）を再現し、比較の基準にする。
+- 次の段階の位置合わせ手法を `ideate`（`problem.md`）で白紙から出す。
+- 文献調査（TrackPuzzle などの軌跡の位置合わせ、群衆の軌跡からの屋内地図生成）。
 
 ## 未解決の問い
-- 研究テーマ。
-- Codex を使う工程を手元の機械で行うか（クラウドには Codex CLI がなく、OpenAI の API にも届かない）。
+- 席間隔 Δ を席種なしでどう決めるか（現在は席種ごとの実寸を使用）。
+- 地磁気の方位は実験室でどれだけ信用できるか（初期方向の安価な代替になるか）。
+- Codex を使う工程をどの機械で行うか。
+- 生データ（GPS を含む）を読むか、どこに置くか。
