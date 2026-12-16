@@ -13,9 +13,10 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
+from seatcount.anchors import AnchorConfig, align_points
 from seatcount.experiment import cache_for_mode, pdr_cache
 from seatcount.layout import configure_style, draw_layout
-from seatcount.seats import seat_point
+from seatcount.seats import arrival_heading_deg, seat_point, walked_from_last_pin
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "20260917_実験データ"
@@ -45,7 +46,12 @@ def main() -> None:
         g = by_tid[r.trial_id]
         pins = [(x.t_mid, complex(x.x, x.y), c[x.anchor_id]) for x in g.itertuples()]
         tr = cache["trials"][r.trial_id]
-        p = seat_point(tr["steps"].iloc[: tr["end_step_index"] + 2], pins)
+        steps = tr["steps"].iloc[: tr["end_step_index"] + 2]
+        p = seat_point(steps, pins)
+        xy = align_points(
+            steps.t.to_numpy(), steps[["x", "y"]].to_numpy(), pins[:-1], AnchorConfig()
+        )
+        walked = steps.length_m.to_numpy().cumsum()
         last = pins[-2][2] if len(pins) > 1 else 0j  # last pin used for the seat point
         pts.append(
             dict(
@@ -57,6 +63,8 @@ def main() -> None:
                 ly=last.imag,
                 px=p[0],
                 py=p[1],
+                L=walked_from_last_pin(steps, pins),
+                head_deg=arrival_heading_deg(xy, walked, window_m=1.0),
             )
         )
     pts = pd.DataFrame(pts)

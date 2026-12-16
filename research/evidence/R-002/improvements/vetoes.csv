@@ -1,0 +1,5 @@
+﻿method,environment,subject,route_a,peak_a,route_b,peak_b,dist,false_veto
+I1a+I3,2,001,L1 → R1 → R2,0,L1 → R1 → R2 → L3,1,0.13303339537927328,False
+I1a+I3,2,003,L1 → R1 → R2,0,L1 → R1 → R2 → L3,1,0.2353687016409053,False
+I1a+I3,2,007,L1 → R1 → R2,0,L1 → R1 → R2 → L3,1,0.214291063670272,False
+I1a+I3,2,010,L1 → R1 → R2,0,L1 → R1 → R2 → L3,1,0.2546678753105664,False

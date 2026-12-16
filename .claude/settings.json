@@ -1,7 +1,8 @@
 {
   "permissions": {
     "ask": ["Read(./archive/**)", "Read(./journal/**)"],
-    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./**/*.pem)", "Read(./**/*secret*)"]
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./**/*.pem)", "Read(./**/*secret*)",
+             "Bash(git commit:*)", "Bash(git push:*)"]
   },
   "hooks": {
     "SessionStart": [

@@ -29,7 +29,35 @@ def seat_point(steps: pd.DataFrame, pins: list, align_cfg: AnchorConfig | None =
     )[0]
 
 
-def assemble_hands(res: dict, share_dist_m) -> pd.DataFrame:
+def circular_mean_deg(deg) -> float:
+    """Circular mean of headings in degrees, measured from +x."""
+    rad = np.radians(deg)
+    return float(np.degrees(np.arctan2(np.sin(rad).mean(), np.cos(rad).mean())))
+
+
+def heading_diff_deg(a, b) -> float:
+    """Smallest unsigned angle between two headings in degrees."""
+    return float(abs((a - b + 180.0) % 360.0 - 180.0))
+
+
+def arrival_heading_deg(xy, walked, window_m=1.0) -> float:
+    """Heading over the final walking window of the corrected trajectory."""
+    xy = np.asarray(xy)
+    walked = np.asarray(walked)
+    j = np.searchsorted(walked, walked[-1] - window_m)
+    dx, dy = xy[-1] - xy[min(j, len(xy) - 2)]
+    return float(np.degrees(np.arctan2(dy, dx)))
+
+
+def walked_from_last_pin(steps: pd.DataFrame, pins: list) -> float:
+    """Distance walked since the last pin used by seat_point, or since the start."""
+    t = steps.t.to_numpy()
+    walked = steps.length_m.to_numpy().cumsum()
+    start = pins[-2][0] if len(pins) > 1 else t[0]
+    return float(walked[-1] - np.interp(start, t, walked))
+
+
+def assemble_hands(res: dict, share_dist_m, veto=None) -> pd.DataFrame:
     """Join blocks end to end like hands (user's idea, 2026-10-09): two blocks of different
     routes share ONE seat when an end candidate of each is within share_dist_m. For blocks
     of >= 2 seats the rest of each block must point away from the shared seat in opposite
@@ -39,6 +67,7 @@ def assemble_hands(res: dict, share_dist_m) -> pd.DataFrame:
     smaller of its two distances), or a function (route_a, route_b) -> distance (adopted:
     0.5 x the smaller seat pitch of the two routes' seat types, scripts/06za_seat_count.py).
     ``res``: route -> dict(seats=(k, 2) ordered along the axis) (``block_candidates``).
+    Pairs rejected by ``veto(route_a, route_b)`` before matching are listed in attrs["vetoed"].
     Returns one row per candidate: route, peak, x, y, seat_id, seat_x, seat_y."""
 
     def share(ra, rb):
@@ -67,6 +96,7 @@ def assemble_hands(res: dict, share_dist_m) -> pd.DataFrame:
 
     ends = [(r, j) for r, v in res.items() for j in sorted({0, len(v["seats"]) - 1})]
     pairs = []
+    vetoed = []
     for a in range(len(ends)):
         for b in range(a + 1, len(ends)):
             (ra, ja), (rb, jb) = ends[a], ends[b]
@@ -78,6 +108,9 @@ def assemble_hands(res: dict, share_dist_m) -> pd.DataFrame:
             ua, ub = inward(ra, ja), inward(rb, jb)
             if ua is not None and ub is not None and float(ua @ ub) >= 0:
                 continue  # both blocks extend to the same side: not hand to hand
+            if veto is not None and veto(ra, rb):
+                vetoed.append(dict(route_a=ra, peak_a=ja, route_b=rb, peak_b=jb, dist=dist))
+                continue
             pairs.append((dist, (ra, ja), (rb, jb)))
     used = set()
     for _, ea, eb in sorted(pairs):
@@ -102,7 +135,9 @@ def assemble_hands(res: dict, share_dist_m) -> pd.DataFrame:
         )
     )
     pos = df.groupby("seat_id")[["x", "y"]].transform("mean")
-    return df.assign(seat_x=pos.x, seat_y=pos.y)
+    df = df.assign(seat_x=pos.x, seat_y=pos.y)
+    df.attrs["vetoed"] = vetoed
+    return df
 
 
 # --- Seat type (blocks and their relations) ----------------------------------------------------
@@ -275,3 +310,77 @@ def grid_k(x, sigma: float, pitch: float, max_k: int) -> dict:
     best = int(np.argmin(bic))
     _, centres, shares = fits[best]
     return dict(k=best + 1, centres=centres, shares=shares, bic=bic)
+
+
+def fit_grid_clouds_free(x, k, pitch, sigma_bounds=(0.2, 1.5), sigma0=0.5745, n_iter=300, tol=1e-9):
+    """Fit the evenly spaced clouds by EM with a common, bounded width for this route."""
+    from scipy.special import logsumexp
+
+    x = np.asarray(x, dtype=float)
+    n = len(x)
+    off = (np.arange(k) - (k - 1) / 2) * pitch
+    c, w = x.mean(), np.full(k, 1.0 / k)
+    sigma = float(np.clip(sigma0, *sigma_bounds))
+
+    def evaluate(c, w, sigma):
+        lp = np.log(np.maximum(w, 1e-300)) - (x[:, None] - c - off) ** 2 / (2 * sigma**2)
+        norm = logsumexp(lp, axis=1, keepdims=True)
+        ll = norm.sum() - n * np.log(sigma * np.sqrt(2 * np.pi))
+        return np.exp(lp - norm), ll
+
+    r, ll = evaluate(c, w, sigma)
+    for _ in range(n_iter):
+        w = r.mean(0)
+        c = float((r * (x[:, None] - off)).sum() / n)
+        variance = (r * (x[:, None] - c - off) ** 2).sum() / n
+        sigma = float(np.clip(np.sqrt(variance), *sigma_bounds))
+        r, ll_new = evaluate(c, w, sigma)
+        if k == 1 or ll_new - ll < tol:
+            ll = ll_new
+            break
+        ll = ll_new
+    return ll, c + off, w, sigma
+
+
+def grid_k_free(x, pitch, max_k, sigma_bounds=(0.2, 1.5), sigma0=0.5745) -> dict:
+    """Select k by BIC, counting the fitted cloud width as one extra parameter."""
+    fits = [
+        fit_grid_clouds_free(x, k, pitch, sigma_bounds, sigma0) for k in range(1, max_k + 1)
+    ]
+    bic = np.array([-2 * fit[0] + (k + 1) * np.log(len(x)) for k, fit in enumerate(fits, 1)])
+    best = int(np.argmin(bic))
+    _, centres, shares, sigma = fits[best]
+    return dict(k=best + 1, centres=centres, shares=shares, sigma=sigma, bic=bic)
+
+
+def fit_shared_sigma_model(blocks, a_grid, b_grid, max_k) -> dict:
+    """Fit sigma_r = sqrt(a^2 + (b L_mean_r)^2) jointly over the routes by BIC."""
+    a_grid, b_grid = sorted(a_grid), sorted(b_grid)
+    n_total = sum(len(block["x"]) for block in blocks.values())
+    penalty = (1 if len(b_grid) == 1 else 2) * np.log(n_total)
+    cache = {}
+
+    def fit_route(route, block, a, b):
+        sigma = float(np.sqrt(a**2 + (b * block["L_mean"]) ** 2))
+        key = (route, sigma)
+        if key not in cache:
+            fit = grid_k(block["x"], sigma, block["pitch"], max_k)
+            cache[key] = dict(**fit, sigma=sigma)
+        return cache[key]
+
+    # Ascending grid order keeps the smallest (a, b) on ties.
+    best = None
+    for a in a_grid:
+        for b in b_grid:
+            routes = {r: fit_route(r, block, a, b) for r, block in blocks.items()}
+            total = sum(fit["bic"].min() for fit in routes.values()) + penalty
+            if best is None or total < best["total_bic"]:
+                best = dict(
+                    a=a,
+                    b=b,
+                    total_bic=total,
+                    routes=routes,
+                    a_at_edge=a in (a_grid[0], a_grid[-1]),
+                    b_at_edge=len(b_grid) > 1 and b in (b_grid[0], b_grid[-1]),
+                )
+    return best

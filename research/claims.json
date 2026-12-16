@@ -14,5 +14,21 @@
     "run_id": "R-001",
     "result_ref": "research/evidence/R-001/table_metrics.csv",
     "reproduced": true
+  },
+  {
+    "id": "C-003",
+    "claim": "理想環境で、正解ラベルを使わずに代表経路ごとの σ を推定する 3 案（I1a 経路ごとに自由、I1b σ=√(a²+b²L̄²) を環境で共通、I1c 環境で共通の定数）は、どれも事前登録の採用条件（k の正解 7/10 以上、席数の絶対誤差の合計 4 以下、1 人抜きで基準以上）を満たさなかった。推定した σ（約 0.6〜0.9 m）は 1 席ごとの散らばり（約 0.45〜0.65 m）より大きく、k を少なく見積もった",
+    "code_ref": "scripts/07_improvements.py",
+    "run_id": "R-002",
+    "result_ref": "research/evidence/R-002/improvements/criteria.csv",
+    "reproduced": false
+  },
+  {
+    "id": "C-004",
+    "claim": "理想環境で、到着の向きの差が 90° を超える経路どうしの共有を拒否する I3 は、採用構成（B0+I3）では全データでも被験者 1 人抜きでも一度も働かず、このデータでは効果未検証（判定：保留、2026-12-16 ユーザー判断）。働いたのは I1a+I3 の環境 2 の 1 人抜きの 4 件で、いずれも本当に誤った共有（席 5・6 の経路と席 7 の経路）だった",
+    "code_ref": "scripts/07_improvements.py",
+    "run_id": "R-002",
+    "result_ref": "research/evidence/R-002/improvements/vetoes.csv",
+    "reproduced": false
   }
 ]
