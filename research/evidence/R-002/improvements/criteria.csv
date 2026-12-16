@@ -1,0 +1,2 @@
+﻿I1c_k_better,I1c_error_no_worse,I1c_loso_no_worse,I1c_passed,I1b_k_better,I1b_error_no_worse,I1b_loso_no_worse,I1b_passed,I1a_k_better,I1a_error_no_worse,I1a_loso_no_worse,I1a_passed,I1_selected,L_b_env1,L_b_env2,L_b_positive,L_k_gain,L_error_gain,L_loso_gain,L_effect,I3_vetoed,I3_vetoed_false,I3_prevented_wrong,I3_error_change,I1a+I3_error_change,I1b+I3_error_change,I3_worse_conditions,I3_decision
+False,False,True,False,False,False,False,False,False,True,False,False,B0,0.13,0.02,True,-1,0,-0.8888888888888893,False,4,0,4,0,0,0,0,採用

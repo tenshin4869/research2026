@@ -1,0 +1,3 @@
+environment,pitch_counter,pitch_table,k_sum,k_correct,shares,shares_correct,missed_shares,final,truth
+1,1.12,0.672,10,3,1,0,1,9,8
+2,1.12,0.672,6,3,1,0,0,5,8

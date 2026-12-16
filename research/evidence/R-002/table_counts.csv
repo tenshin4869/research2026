@@ -1,0 +1,7 @@
+﻿environment,seat_type,truth,est,err
+1,counter,4,4,0
+1,table,4,5,1
+1,total,8,9,1
+2,counter,4,3,-1
+2,table,4,2,-2
+2,total,8,5,-3

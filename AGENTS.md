@@ -30,4 +30,5 @@
 - 参考文献の実在確認はスクリプト（`verify-citations`）で行う。
 - `src/seatcount/layout.py` の正解の配置（SEATS など）は評価と図にだけ使う。推定のコードに渡さない。
 - 記録の `Location.csv`（GPS）は、ユーザーの判断なしに読まない。
+- コミットと push はユーザーが行う。Claude は区切りでコミットを提案するだけで、実行しない（`.claude/settings.json` で拒否）。
 - 結果を見た後で分析条件を変えたら `research/preregistration.md` に理由と日時を残す。

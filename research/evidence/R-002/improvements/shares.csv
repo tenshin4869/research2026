@@ -1,0 +1,83 @@
+﻿method,environment,subject,seat_id,route_a,peak_a,seat_a,route_b,peak_b,seat_b,correct,legacy_correct
+B0,1,all,6,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+I3,1,all,6,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+B0,2,all,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b,2,all,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1c,2,all,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I3,2,all,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b+I3,2,all,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+B0,1,001,6,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+I3,1,001,6,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+B0,2,001,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1a,2,001,3,L1 → R1 → R2,0,5,L1 → R1 → R2 → L3,1,7,False,False
+I1b,2,001,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1c,2,001,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I3,2,001,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b+I3,2,001,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+B0,1,002,7,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+I3,1,002,7,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+B0,2,002,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1a,2,002,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b,2,002,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1c,2,002,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I3,2,002,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1a+I3,2,002,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b+I3,2,002,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+B0,1,003,5,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+I3,1,003,5,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+B0,2,003,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1a,2,003,3,L1 → R1 → R2,0,5,L1 → R1 → R2 → L3,1,7,False,False
+I1a,2,003,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b,2,003,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1c,2,003,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I3,2,003,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1a+I3,2,003,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b+I3,2,003,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+B0,1,004,7,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+I3,1,004,7,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+B0,2,004,5,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1a,2,004,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b,2,004,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1c,2,004,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I3,2,004,5,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1a+I3,2,004,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b+I3,2,004,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+B0,1,005,7,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+I3,1,005,7,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+B0,2,005,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b,2,005,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1c,2,005,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I3,2,005,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b+I3,2,005,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+B0,1,006,6,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+I3,1,006,6,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+B0,2,006,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b,2,006,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1c,2,006,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I3,2,006,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b+I3,2,006,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+B0,1,007,0,L1,0,2,L1 → R1 → L2,1,2,True,True
+B0,1,007,6,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+I3,1,007,0,L1,0,2,L1 → R1 → L2,1,2,True,True
+I3,1,007,6,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+B0,2,007,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1a,2,007,2,L1 → R1 → R2,0,5,L1 → R1 → R2 → L3,1,7,False,False
+I1b,2,007,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1c,2,007,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I3,2,007,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b+I3,2,007,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+B0,1,008,7,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+I3,1,008,7,L1 → R1 → R2 → L3,0,7,L1 → R1 → R3 → R2,0,8,False,False
+B0,2,008,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1a,2,008,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b,2,008,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1c,2,008,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I3,2,008,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1a+I3,2,008,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b+I3,2,008,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+B0,2,010,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1a,2,010,3,L1 → R1 → R2,0,5,L1 → R1 → R2 → L3,1,7,False,False
+I1b,2,010,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1c,2,010,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I3,2,010,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
+I1b+I3,2,010,4,L1 → R1 → R2 → L3,0,7,L1 → R1 → R4 → R3,0,8,False,False
